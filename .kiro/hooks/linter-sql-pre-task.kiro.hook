@@ -1,0 +1,12 @@
+{
+  "name": "Linter de SQL previo a ejecucion de tareas",
+  "version": "1.0.0",
+  "description": "Ejecuta sqlfluff sobre los modelos dbt antes de iniciar una tarea del spec",
+  "when": {
+    "type": "preTaskExecution"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "sqlfluff lint dbt/models/ --dialect duckdb"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Auto-testing en guardado de Python",
+  "version": "1.0.0",
+  "description": "Ejecuta pytest automaticamente al guardar archivos Python en src/",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/**/*.py"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "pytest tests/"
+  }
+}
