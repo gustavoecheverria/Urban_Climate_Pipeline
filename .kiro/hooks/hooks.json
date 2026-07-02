@@ -1,0 +1,26 @@
+{
+    "hooks": [
+        {
+            "name": "Auto-testing en guardado de Python",
+            "trigger": "PostFileSave",
+            "matcher": "^src/.*\\.py$",
+            "action": {
+                "type": "runCommand",
+                "command": "pytest tests/"
+            },
+            "failureAction": {
+                "type": "askAgent",
+                "prompt": "El archivo guardado falló los tests de validación. Revisa el log de la consola y genera una propuesta de corrección que cumpla con conventions.md."
+            }
+        },
+        {
+            "name": "Linter de SQL previo a ejecución de tareas",
+            "trigger": "PreTaskExec",
+            "matcher": "^specs/.*tasks\\.md$",
+            "action": {
+                "type": "runCommand",
+                "command": "sqlfluff lint models/ --dialect duckdb"
+            }
+        }
+    ]
+}
